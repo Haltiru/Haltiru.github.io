@@ -67,6 +67,8 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .hero h1 { font-size: clamp(2rem, 4.2vw, 3.15rem); line-height: 1.08; margin-bottom: 20px; }
 .hero .lead { font-size: 1.22rem; line-height: 1.55; }
 .hero .facts { color: var(--dust); font-size: .95rem; }
+.hero .downloads:not([hidden]) { display: block; margin-top: 6px; }
+.hero .downloads b { color: var(--gold); }
 .stage { position: relative; padding: 10px 0 0; }
 .stage::before { content: ""; position: absolute; inset: -90px 0 20px; background: conic-gradient(from 148deg at 50% 0, transparent, rgba(255, 232, 196, .12) 32deg, transparent 64deg); pointer-events: none; }
 .item { position: relative; margin: 0; animation: hover-item 3.6s ease-in-out infinite; }
