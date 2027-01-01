@@ -51,31 +51,18 @@
       .catch(function () { /* keep the text written in the page */ });
   }
 
-  /* ---- home page: blocks slide in the first time they are scrolled to ----
-     Only what is still below the screen is hidden, so nothing flashes, and
-     without JavaScript or with reduced motion everything is simply there. */
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var wide = window.innerWidth > 800;
-    var waiting = $$(".room .wrap > :not(.items):not(.daily):not(.install):not(.thanks), .items > li, .daily > div, .install > div, .thanks > div")
-      .filter(function (b) { return b.getBoundingClientRect().top > window.innerHeight * 0.9; });
-    var watcher = new IntersectionObserver(function (entries) {
-      entries.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {
-        var block = e.target;
-        watcher.unobserve(block);
-        block.style.transitionDelay = (i * 90) + "ms";
-        block.classList.add("in");
-        setTimeout(function () { // give the block its own styles back
-          block.classList.remove("pre", "in", "from-left", "from-right");
-          block.style.transitionDelay = "";
-        }, 700 + i * 90);
-      });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    waiting.forEach(function (block) {
-      var columns = block.parentNode.matches(".daily, .install");
-      block.classList.add("pre");
-      if (wide && columns) block.classList.add(block.nextElementSibling ? "from-left" : "from-right");
-      watcher.observe(block);
-    });
+  /* ---- the chalk drawing draws itself the first time it is seen ----
+     Without JavaScript or with reduced motion the finished drawing is shown. */
+  var follow = $(".follow");
+  if (follow && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    $$(".doodle path", follow).forEach(function (p) { if (!p.hasAttribute("stroke-dasharray")) p.setAttribute("pathLength", "1"); });
+    follow.classList.add("undrawn");
+    var pen = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      pen.disconnect();
+      follow.classList.add("drawing");
+    }, { threshold: 0.6 });
+    pen.observe(follow);
   }
 
   /* ---- time until the next Daily Run reset ---- */
