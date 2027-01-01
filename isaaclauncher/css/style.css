@@ -112,13 +112,26 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .follow h3 { font: 400 clamp(1.75rem, 8vw, 2.35rem)/1.15 "Gochi Hand", cursive; color: #f7eff0; margin: 0 0 6px; text-wrap: balance; }
 .follow p { font: 400 1.32rem/1.35 "Gochi Hand", cursive; color: #d3c4c9; margin: 0; text-wrap: balance; }
 
-/* blocks slide in the first time they are scrolled to (classes are added by js/main.js) */
-.room { overflow-x: clip; }
-.pre { opacity: 0; transform: translateY(36px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .3, 1); }
-.pre.from-left { transform: translateX(-48px); }
-.pre.from-right { transform: translateX(48px); }
-.pre.in { opacity: 1; transform: none; }
-@media print { .pre { opacity: 1; transform: none; } }
+/* the drawing being drawn (classes are added by js/main.js) */
+.undrawn .doodle path[pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.undrawn .doodle text { opacity: 0; }
+.undrawn .hop { clip-path: inset(-10% 100% -10% 0); }
+.undrawn h3, .undrawn p { clip-path: inset(-20% 100% -20% 0); }
+.drawing .doodle path[pathLength] { animation: chalk-line .6s ease-out forwards; }
+.drawing .doodle text { animation: chalk-in .3s forwards; }
+.drawing .s1 text { animation-delay: .4s; }
+.drawing .doodle .s2 path { animation-delay: .35s; } .drawing .s2 text { animation-delay: .75s; }
+.drawing .doodle .s3 path { animation-delay: .7s; } .drawing .s3 text { animation-delay: 1.1s; }
+.drawing .hop { animation: chalk-wipe .7s linear 1.35s forwards; }
+.drawing .doodle path.tip { animation-delay: 2s; animation-duration: .25s; }
+.drawing .doodle path.ring { animation-delay: 2.2s; }
+.drawing h3 { animation: chalk-wipe-text .9s linear 2.5s forwards; }
+.drawing p { animation: chalk-wipe-text 1.1s linear 3.3s forwards; }
+@keyframes chalk-line { 0% { stroke-dashoffset: 1; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes chalk-in { to { opacity: 1; } }
+@keyframes chalk-wipe { to { clip-path: inset(-10% 0 -10% 0); } }
+@keyframes chalk-wipe-text { to { clip-path: inset(-20% 0 -20% 0); } }
+@media print { .follow * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; clip-path: none !important; } }
 .steps { list-style: none; counter-reset: step; margin: 0 0 22px; padding: 0; }
 .steps li { counter-increment: step; position: relative; padding: 0 0 22px 58px; }
 .steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 38px; height: 38px; display: grid; place-items: center; background: var(--brick); font: 400 1.3rem var(--display); }
