@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IsaacLauncher: a Windows launcher for The Binding of Isaac: Repentance+</title>
+  <meta name="description" content="Free, unofficial Windows launcher for The Binding of Isaac: Repentance+ with a mod manager, profiles, save backups and Daily Run tracking.">
+  <meta name="theme-color" content="#241a1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IsaacLauncher">
+  <meta property="og:title" content="IsaacLauncher">
+  <meta property="og:description" content="A free, unofficial Windows launcher for The Binding of Isaac: Repentance+: mods, profiles, save backups and Daily Runs.">
+  <meta property="og:url" content="https://haltiru.hu/isaaclauncher/">
+  <meta property="og:image" content="https://haltiru.hu/isaaclauncher/assets/img/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/img/favicon.png" alt="" width="30" height="30">IsaacLauncher</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="menu" id="menu" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#daily">Daily Runs</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#install">Install</a>
+        <a href="guide.html">Guide</a>
+        <a href="changelog.html">Changelog</a>
+        <a class="gh" href="https://github.com/Haltiru/IsaacLauncher">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" id="start" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <h1 id="hero-title">Isaac, set up before you press Play</h1>
+          <p class="lead">IsaacLauncher is a free, unofficial Windows launcher for The Binding of Isaac: Repentance+. Pick your mods or a saved profile, back up your saves and keep your Daily Runs on track.</p>
+          <div class="buttons">
+            <a class="btn btn-download" data-download href="https://github.com/Haltiru/IsaacLauncher/releases/latest/download/IsaacLauncher.zip">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M2 4.6 10.6 3.4v8.1H2zM11.7 3.3 22 1.8v9.7H11.7zM2 12.6h8.6v8.1L2 19.5zM11.7 12.6H22v9.7l-10.3-1.5z"/></svg>
+              Download for Windows
+            </a>
+            <a class="btn" href="https://github.com/Haltiru/IsaacLauncher">View on GitHub</a>
+          </div>
+          <p class="phone-note">IsaacLauncher runs on Windows only. Open this page on your PC to download it.</p>
+          <p class="facts">Version <span data-version>0.12.3</span>, <span data-size>72.7 MB</span> <span data-kind>ZIP</span>. You need your own copy of the game; .NET is already included. <a href="#install">How to install</a>.</p>
+        </div>
+        <div class="stage">
+          <figure class="item">
+            <img src="screenshots/launcher-tab.png" width="816" height="480" alt="IsaacLauncher's Launcher tab with mod, REPENTOGON, daily and fullscreen options, a profile list, the Play button and live game status">
+          </figure>
+          <div class="shadow" aria-hidden="true"></div>
+          <img class="pedestal" src="assets/img/icons/pedestal.svg" alt="">
+        </div>
+      </div>
+    </section>
+
+    <div class="wall"><a href="#features" aria-label="Next room: features"><img src="assets/img/icons/door.svg" alt=""></a></div>
+
+    <section class="room deep" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 class="banner" id="features-title">What it does</h2>
+        <p class="intro">Everything here is in the current release, and every feature is free.</p>
+        <ul class="items">
+          <li>
+            <img class="icon" src="assets/img/icons/play.svg" alt="">
+            <div>
+              <h3>Launch it your way</h3>
+              <p>Start through Steam, from a custom game folder or from a portable install you already have. Toggle mods, borderless fullscreen and, in Steam mode, REPENTOGON. Watch the game status, session time and total playtime.</p>
+              <a href="guide.html#launching">Launch options</a>
+            </div>
+          </li>
+          <li>
+            <img class="icon" src="assets/img/icons/mods.svg" alt="">
+            <div>
+              <h3>Mod Manager</h3>
+              <p>Search by name or description and switch mods on or off, one at a time or every match at once. See thumbnails and formatted descriptions, and open a mod's Workshop page.</p>
+              <a href="guide.html#mods">How the Mod Manager works</a>
+            </div>
+          </li>
+          <li>
+            <img class="icon" src="assets/img/icons/profiles.svg" alt="">
+            <div>
+              <h3>Profiles</h3>
+              <p>Save your mod list together with the Mods, Smart Start and REPENTOGON switches, then change setups from a dropdown. Export a profile as JSON to share it, or import one.</p>
+              <a href="guide.html#profiles">About profiles</a>
+            </div>
+          </li>
+          <li>
+            <img class="icon" src="assets/img/icons/backup.svg" alt="">
+            <div>
+              <h3>Save backups</h3>
+              <p>Back up all three save slots with one button, or automatically before every launch. If an automatic backup fails, the game does not start.</p>
+              <a href="guide.html#backups">What gets copied</a>
+            </div>
+          </li>
+          <li>
+            <img class="icon" src="assets/img/icons/bell.svg" alt="">
+            <div>
+              <h3>Streak Reminder</h3>
+              <p>Turn it on and Windows checks in at 20:00. A small window appears only if you have not started Isaac from the launcher that day and the game is not running.</p>
+              <a href="guide.html#reminder">Reminder details</a>
+            </div>
+          </li>
+          <li>
+            <img class="icon" src="assets/img/icons/update.svg" alt="">
+            <div>
+              <h3>Updates built in</h3>
+              <p>The launcher offers new releases with Update, Later and Skip, installs them and restarts. Stable is the default; beta builds are opt-in.</p>
+              <a href="guide.html#updates">Stable and beta</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wall"><a href="#daily" aria-label="Next room: Daily Runs"><img src="assets/img/icons/door.svg" alt=""></a></div>
+
+    <section class="room" id="daily" aria-labelledby="daily-title">
+      <div class="wrap">
+        <h2 class="banner" id="daily-title">Daily Runs</h2>
+        <p class="intro">The launcher follows your way to Dedication, the achievement for 31 Daily Runs.</p>
+        <div class="daily">
+          <div>
+            <div class="clock" data-clock>
+              <h3>Next Daily Run reset</h3>
+              <div class="digits" aria-hidden="true">
+                <span><span data-h>--</span><small>hours</small></span>
+                <span><span data-m>--</span><small>minutes</small></span>
+                <span><span data-s>--</span><small>seconds</small></span>
+              </div>
+              <p>Daily at 10:00 UTC<span data-local></span>.</p>
+            </div>
+            <div class="tears" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p>31 runs. The launcher reads your save to count them and never writes to it.</p>
+          </div>
+          <div>
+            <h3 style="margin-bottom:18px">With Smart Start on</h3>
+            <ol class="steps">
+              <li><h3>Today's run is still open</h3><p>The game starts with mods and REPENTOGON off.</p></li>
+              <li><h3>You play your Daily Run</h3><p>Keep the launcher running; the tray is fine. When the game closes, it compares the run counters in your save.</p></li>
+              <li><h3>Next launch is yours again</h3><p>Once the run has been detected, your usual mods and REPENTOGON setting come back.</p></li>
+            </ol>
+            <p class="note">Detection is based on the save counter. It does not check how the run ended. <a href="guide.html#daily">Read the limitations</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wall"><a href="#screenshots" aria-label="Next room: screenshots"><img src="assets/img/icons/door.svg" alt=""></a></div>
+
+    <section class="room deep" id="screenshots" aria-labelledby="shots-title">
+      <div class="wrap" data-gallery>
+        <h2 class="banner" id="shots-title">Screenshots</h2>
+        <p class="intro">Pick a screen below. Click the large image to view it full size.</p>
+        <div class="viewer">
+          <button class="arrow" type="button" data-step="-1" aria-label="Previous screenshot">&lt;</button>
+          <figure class="frame">
+            <button type="button" data-zoom aria-label="View screenshot full size"><img data-main src="screenshots/launcher-tab.png" alt="Launcher tab with launch options and live game status"></button>
+            <figcaption aria-live="polite"><b data-title>Launcher</b><span data-text>Launch switches, profile list, Play and live game status.</span></figcaption>
+          </figure>
+          <button class="arrow" type="button" data-step="1" aria-label="Next screenshot">&gt;</button>
+        </div>
+        <div class="thumbs">
+          <a href="screenshots/launcher-tab.png" aria-current="true" data-title="Launcher" data-text="Launch switches, profile list, Play and live game status." data-alt="Launcher tab with launch options and live game status"><img src="screenshots/launcher-tab.png" alt="Launcher" loading="lazy"></a>
+          <a href="screenshots/smart-start.png" data-title="Smart Start" data-text="Daily Run count, runs left for Dedication and the next reset." data-alt="Launcher tab showing 7 of 31 Daily Runs and the countdown to the next one"><img src="screenshots/smart-start.png" alt="Smart Start" loading="lazy"></a>
+          <a href="screenshots/mod-manager.png" data-title="Mod Manager" data-text="Thumbnail, description, search and the enabled and disabled lists." data-alt="Mod Manager window with a mod thumbnail, description and two mod lists"><img src="screenshots/mod-manager.png" alt="Mod Manager" loading="lazy"></a>
+          <a href="screenshots/settings-tab.png" data-title="Settings" data-text="Launch mode, tray behaviour, Streak Reminder and game paths." data-alt="Settings tab with game start options, launcher options and paths"><img src="screenshots/settings-tab.png" alt="Settings" loading="lazy"></a>
+          <a href="screenshots/tools-tab.png" data-title="Tools" data-text="Save backups and profile import." data-alt="Tools tab with the save manager and profile manager"><img src="screenshots/tools-tab.png" alt="Tools" loading="lazy"></a>
+          <a href="screenshots/about-tab.png" data-title="About" data-text="Update check, beta channel, links and disclaimer." data-alt="About tab with update options, links and disclaimer"><img src="screenshots/about-tab.png" alt="About" loading="lazy"></a>
+          <a href="screenshots/reminder.png" data-title="Streak Reminder" data-text="The 20:00 window with your current streak." data-alt="Streak Reminder window showing a 70 day streak and a Launch Isaac button"><img src="screenshots/reminder.png" alt="Streak Reminder" loading="lazy"></a>
+        </div>
+        <p class="fine">Screenshots show version 0.12.3.</p>
+      </div>
+      <dialog class="lightbox" aria-label="Full size screenshot">
+        <img src="screenshots/launcher-tab.png" alt="">
+        <form method="dialog"><button class="btn btn-red">Close</button></form>
+      </dialog>
+    </section>
+
+    <div class="wall"><a href="#install" aria-label="Next room: installation"><img src="assets/img/icons/door.svg" alt=""></a></div>
+
+    <section class="room" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 class="banner" id="install-title">Install</h2>
+        <p class="intro" data-when="zip">Unzip it and run it.</p>
+        <p class="intro" data-when="setup" hidden>Run the installer, then press Play.</p>
+        <div class="install">
+          <div>
+            <!-- Shown until the latest release has IsaacLauncher_Setup.exe attached (see js/main.js). -->
+            <ol class="steps" data-when="zip">
+              <li><h3>Download the ZIP</h3><p>Get <code>IsaacLauncher.zip</code> with the button below or from the <a href="https://github.com/Haltiru/IsaacLauncher/releases/latest">latest release</a>.</p></li>
+              <li><h3>Extract all of it</h3><p>Use a folder you can write to. Keep all the extracted files together.</p></li>
+              <li><h3>Run <code>IsaacLauncherGUI.exe</code></h3><p>It may ask for administrator rights. It still runs if you say no.</p></li>
+              <li><h3>Check the paths, then play</h3><p>A Steam installation is looked for automatically. Set the game folder or <code>REPENTOGONLauncher.exe</code> on the Settings tab if needed.</p></li>
+            </ol>
+            <ol class="steps" data-when="setup" hidden>
+              <li><h3>Download the installer</h3><p>Get <code>IsaacLauncher_Setup.exe</code> with the button below or from the <a href="https://github.com/Haltiru/IsaacLauncher/releases/latest">latest release</a>.</p></li>
+              <li><h3>Run it</h3><p>The installer is not code-signed, so Windows SmartScreen may warn you. If you got the file from this page, choose More info, then Run anyway. It installs for your Windows user and adds a Start menu shortcut.</p></li>
+              <li><h3>Start IsaacLauncher</h3><p>It may ask for administrator rights. It still runs if you say no.</p></li>
+              <li><h3>Check the paths, then play</h3><p>A Steam installation is looked for automatically. Set the game folder or <code>REPENTOGONLauncher.exe</code> on the Settings tab if needed.</p></li>
+            </ol>
+            <div class="buttons">
+              <a class="btn btn-download" data-download href="https://github.com/Haltiru/IsaacLauncher/releases/latest/download/IsaacLauncher.zip">Download for Windows</a>
+            </div>
+            <p class="phone-note">IsaacLauncher runs on Windows only. Open this page on your PC to download it.</p>
+            <div data-when="setup" hidden>
+              <p class="fine">Prefer no installer? <a data-zip href="https://github.com/Haltiru/IsaacLauncher/releases/latest/download/IsaacLauncher.zip">Download the ZIP</a>, extract it to a folder you can write to and run <code>IsaacLauncherGUI.exe</code>.</p>
+              <p class="fine">Switching from the ZIP? Copy your old <code>Backups</code> folder into the new one, and turn the Streak Reminder off and on again.</p>
+            </div>
+          </div>
+          <div class="needs">
+            <h3>You need</h3>
+            <dl>
+              <dt>Windows</dt>
+              <dd>A 64-bit PC. .NET is included in the download.</dd>
+              <dt>The Binding of Isaac: Repentance+</dt>
+              <dd>The game is not included.</dd>
+              <dt>Steam</dt>
+              <dd>Only for Steam mode.</dd>
+              <dt><a href="https://repentogon.com/">REPENTOGON</a></dt>
+              <dd>Optional, installed separately.</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wall"><a href="#news" aria-label="Next room: what's new"><img src="assets/img/icons/door.svg" alt=""></a></div>
+
+    <section class="room deep" id="news" aria-labelledby="news-title">
+      <div class="wrap">
+        <h2 class="banner" id="news-title">What's new</h2>
+        <p class="intro">The two latest stable releases.</p>
+        <div class="releases" data-news>
+          <article data-release="v0.12.3">
+            <h3>0.12.3: Daily Run fixes</h3>
+            <time datetime="2026-12-31">31 December 2026</time>
+            <ul>
+              <li>A finished Daily Run is recorded even if game monitoring fails.</li>
+              <li>Empty or unreadable save slots no longer count as a run.</li>
+              <li>"Auto Start Daily" is now called "Smart Start".</li>
+            </ul>
+          </article>
+          <article data-release="v0.12.2">
+            <h3>0.12.2: Daily Run Tracker</h3>
+            <time datetime="2026-12-30">30 December 2026</time>
+            <ul>
+              <li>Progress toward Dedication across all three save slots.</li>
+              <li>Starting count read from your existing save.</li>
+              <li>Optional Streak Reminder at 20:00.</li>
+            </ul>
+          </article>
+        </div>
+        <a class="btn" href="changelog.html">Full version history</a>
+      </div>
+    </section>
+
+    <div class="wall"><a href="#thanks" aria-label="Next room: support and credits"><img src="assets/img/icons/door.svg" alt=""></a></div>
+
+    <section class="room" id="thanks" aria-labelledby="thanks-title">
+      <div class="wrap">
+        <h2 class="banner" id="thanks-title">Support and credits</h2>
+        <p class="intro">Supporting the project is optional. Nothing is locked behind it.</p>
+        <div class="thanks">
+          <div>
+            <h3>Help out</h3>
+            <ul>
+              <li><img src="assets/img/icons/heart.svg" alt="" width="18" height="16" style="display:inline;image-rendering:pixelated;margin-right:8px"><a href="https://ko-fi.com/haltiru">Support Haltiru on Ko-fi</a></li>
+              <li><a href="https://github.com/Haltiru/IsaacLauncher">Star the repository</a></li>
+              <li><a href="https://github.com/Haltiru/IsaacLauncher/issues/new/choose">Report a bug</a></li>
+            </ul>
+            <p>A useful report has the launcher version, the steps, the error message and a screenshot.</p>
+          </div>
+          <div>
+            <h3>Credits</h3>
+            <p>IsaacLauncher is made by <a href="https://github.com/Haltiru">Haltiru</a>.</p>
+            <p>Thanks to Edmund McMillen for The Binding of Isaac, and to the <a href="https://repentogon.com/">REPENTOGON Team</a>, whose work strongly inspired the Mod Manager's design. It was written independently in C#.</p>
+          </div>
+          <div>
+            <h3>Disclaimer</h3>
+            <p>IsaacLauncher is an independent fan-made project. It is not affiliated with or endorsed by Edmund McMillen, the developers or publishers of The Binding of Isaac, or the REPENTOGON Team. It does not contain or distribute the game.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>IsaacLauncher, an unofficial fan project by Haltiru.</span>
+      <nav aria-label="Footer">
+        <a href="guide.html">Guide</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="https://github.com/Haltiru/IsaacLauncher/releases">All releases</a>
+        <a href="https://github.com/Haltiru/IsaacLauncher/issues">Issues</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

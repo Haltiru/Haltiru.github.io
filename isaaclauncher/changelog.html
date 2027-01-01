@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IsaacLauncher changelog</title>
+  <meta name="description" content="Version history of IsaacLauncher.">
+  <meta name="theme-color" content="#241a1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IsaacLauncher">
+  <meta property="og:title" content="IsaacLauncher changelog">
+  <meta property="og:description" content="Every IsaacLauncher version and what changed.">
+  <meta property="og:url" content="https://haltiru.hu/isaaclauncher/changelog.html">
+  <meta property="og:image" content="https://haltiru.hu/isaaclauncher/assets/img/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/img/favicon.png" alt="" width="30" height="30">IsaacLauncher</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="menu" id="menu" aria-label="Main">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#daily">Daily Runs</a>
+        <a href="index.html#screenshots">Screenshots</a>
+        <a href="index.html#install">Install</a>
+        <a href="guide.html">Guide</a>
+        <a href="changelog.html" aria-current="page">Changelog</a>
+        <a class="gh" href="https://github.com/Haltiru/IsaacLauncher">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap page-head">
+      <h1>Changelog</h1>
+      <p class="intro" style="margin:0">Every published version, newest first. Dates are the GitHub release dates (UTC).</p>
+    </div>
+    <div class="wrap" style="padding-bottom:80px">
+      <details class="entry" id="v0-12-3" open>
+        <summary><h2>0.12.3: Daily Run Tracker fixes</h2> <time datetime="2026-12-31">31 December 2026</time></summary>
+        <div class="body">
+          <ul>
+            <li>A finished Daily Run is recorded even if game monitoring fails, for normal and reminder launches.</li>
+            <li>A new save slot with 0 Daily Runs, or a save that could not be read before launch, no longer counts as a run.</li>
+            <li>"Auto Start Daily" renamed to "Smart Start"; the counter is labelled "Daily Runs".</li>
+            <li>Corrected and wrapped tooltips and warnings, including the Ghost Mode description.</li>
+          </ul>
+          <a href="https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.12.3">Release on GitHub</a>
+        </div>
+      </details>
+      <details class="entry" id="v0-12-2">
+        <summary><h2>0.12.2: Daily Run Tracker and Streak Reminder</h2> <time datetime="2026-12-30">30 December 2026</time></summary>
+        <div class="body">
+          <ul>
+            <li>Daily Run progress toward Dedication across all three save slots, with a choice when several change.</li>
+            <li>Starting count read from existing save data when Smart Start is first enabled.</li>
+            <li>Countdown to the next Daily Run.</li>
+            <li>Optional Streak Reminder at 20:00; a running launcher handles its launch request.</li>
+            <li>Reminder reliability, game cleanup and interface fixes.</li>
+          </ul>
+          <a href="https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.12.2">Release on GitHub</a>
+        </div>
+      </details>
+      <details class="entry" id="v0-12-2-beta-2">
+        <summary><h2>0.12.2-beta.2: Tracker and reminder improvements</h2> <time datetime="2026-12-29">29 December 2026</time> <span class="tag">Beta</span></summary>
+        <div class="body">
+          <ul>
+            <li>Runs started from the Streak Reminder are tracked.</li>
+            <li>Fixed save slot file names for portable installs and improved error handling.</li>
+          </ul>
+          <a href="https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.12.2-beta.2">Release on GitHub</a>
+        </div>
+      </details>
+      <details class="entry" id="v0-12-2-beta-1">
+        <summary><h2>0.12.2-beta.1: First Daily Run Tracker build</h2> <time datetime="2026-12-28">28 December 2026</time> <span class="tag">Beta</span></summary>
+        <div class="body">
+          <ul>
+            <li>Introduced Daily Run tracking, a separate Daily Run counter and the Streak Reminder.</li>
+          </ul>
+          <a href="https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.12.2-beta.1">Release on GitHub</a>
+        </div>
+      </details>
+      <details class="entry" id="v0-12-1">
+        <summary><h2>0.12.1: Profile export and import</h2> <time datetime="2026-12-02">2 December 2026</time></summary>
+        <div class="body">
+          <ul>
+            <li>Export profiles to files and import them.</li>
+            <li>Fixes to profile management and error handling.</li>
+          </ul>
+          <a href="https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.12.1">Release on GitHub</a>
+        </div>
+      </details>
+      <details class="entry" id="v0-12-0">
+        <summary><h2>0.12.0: Profile Manager</h2> <time datetime="2026-11-30">30 November 2026</time></summary>
+        <div class="body">
+          <ul>
+            <li>Create, select and delete profiles; the last selection is remembered.</li>
+            <li>Mod errors appear in one popup instead of one per mod.</li>
+            <li>Moved to .NET 10.</li>
+          </ul>
+          <a href="https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.12.0">Release on GitHub</a>
+        </div>
+      </details>
+      <details class="entry" id="v0-11-3-beta-1">
+        <summary><h2>0.11.3-beta.1: .NET 10 migration</h2> <time datetime="2026-11-28">28 November 2026</time> <span class="tag">Beta</span></summary>
+        <div class="body">
+          <ul>
+            <li>Migrated from .NET Framework 4.8 to .NET 10.</li>
+            <li>Custom title bar colours on Windows 10 and 11.</li>
+            <li>More reliable Steam startup, with a shorter wait.</li>
+            <li>Daily Challenge tracking separated from the launch streak.</li>
+          </ul>
+          <a href="https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.11.3-beta.1">Release on GitHub</a>
+        </div>
+      </details>
+      <details class="entry" id="v0-11-2">
+        <summary><h2>0.11.2: Stability and quality</h2> <time datetime="2026-11-25">25 November 2026</time></summary>
+        <div class="body">
+          <ul>
+            <li>Fixed popup fonts and backgrounds that could show other applications.</li>
+            <li>Fixed window activation, including with multiple monitors.</li>
+            <li>Reworked update management and reduced duplicated code.</li>
+          </ul>
+          <a href="https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.11.2">Release on GitHub</a>
+        </div>
+      </details>
+      <details class="entry" id="v0-11-1">
+        <summary><h2>0.11.1: Interface and cleanup</h2> <time datetime="2026-11-24">24 November 2026</time></summary>
+        <div class="body">
+          <ul>
+            <li>Enabled and disabled mod counters in the Mod Manager.</li>
+            <li>Layout refinements and internal refactoring.</li>
+          </ul>
+          <a href="https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.11.1">Release on GitHub</a>
+        </div>
+      </details>
+      <details class="entry" id="v0-11-0">
+        <summary><h2>0.11.0: Live game status and beta channel</h2> <time datetime="2026-11-22">22 November 2026</time></summary>
+        <div class="body">
+          <ul>
+            <li>Live game status, session timer and total playtime.</li>
+            <li>Mod thumbnails and formatted descriptions.</li>
+            <li>Optional beta update channel.</li>
+            <li>Better game and REPENTOGON startup detection, and single-instance handling.</li>
+          </ul>
+          <a href="https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.11.0">Release on GitHub</a>
+        </div>
+      </details>
+      <details class="entry" id="v0-10-0">
+        <summary><h2>0.10.0: Updater and stability</h2> <time datetime="2026-11-07">7 November 2026</time></summary>
+        <div class="body">
+          <ul>
+            <li>New update dialogs with Update, Later and Skip, progress, automatic install and rollback.</li>
+            <li>Window position is remembered.</li>
+            <li>Safer settings file writes; more cautious Ghost Mode cleanup.</li>
+            <li>Portable mode no longer replaces an existing options.ini.</li>
+          </ul>
+          <a href="https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.10.0">Release on GitHub</a>
+        </div>
+      </details>
+      <details class="entry" id="v0-9-2">
+        <summary><h2>0.9.2: Automatic updates</h2> <time datetime="2026-10-26">26 October 2026</time></summary>
+        <div class="body">
+          <ul>
+            <li>The launcher can check GitHub, download updates, install them and restart.</li>
+            <li>Backup and rollback for failed updates.</li>
+          </ul>
+          <a href="https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.9.2">Release on GitHub</a>
+        </div>
+      </details>
+      <details class="entry" id="v0-9-1">
+        <summary><h2>0.9.1: Cleanup</h2> <time datetime="2026-10-26">26 October 2026</time></summary>
+        <div class="body">
+          <ul>
+            <li>"Cracked Version" renamed to "Custom Version".</li>
+            <li>Interface consistency and updated screenshots.</li>
+          </ul>
+          <a href="https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.9.1">Release on GitHub</a>
+        </div>
+      </details>
+      <details class="entry" id="v0-9-0">
+        <summary><h2>0.9.0: First public release</h2> <time datetime="2026-10-26">26 October 2026</time></summary>
+        <div class="body">
+          <ul>
+            <li>Steam, custom and existing portable launch modes, with REPENTOGON support.</li>
+            <li>Mod Manager, save backups, borderless fullscreen, instant launch and Smart Start.</li>
+          </ul>
+          <a href="https://github.com/Haltiru/IsaacLauncher/releases/tag/v0.9.0">Release on GitHub</a>
+        </div>
+      </details>
+      <section style="border-top:3px solid var(--brick); padding-top:30px">
+        <h2 style="font-size:1.6rem; margin-bottom:12px">Planned, not available yet</h2>
+        <p>These are intentions without a release date, and they may change.</p>
+        <ul>
+          <li>Later 0.x releases: bug fixes, performance, interface polish, quality-of-life additions, further Profile Manager work, and asking for administrator rights only where needed.</li>
+          <li>1.0.0: the first fully polished and thoroughly tested major release.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>IsaacLauncher, an unofficial fan project by Haltiru. Not affiliated with Edmund McMillen or the REPENTOGON Team.</span>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="https://github.com/Haltiru/IsaacLauncher/releases">All releases</a>
+        <a href="https://github.com/Haltiru/IsaacLauncher/issues">Issues</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

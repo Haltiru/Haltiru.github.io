@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IsaacLauncher guide</title>
+  <meta name="description" content="How each IsaacLauncher feature works, with its limitations.">
+  <meta name="theme-color" content="#241a1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IsaacLauncher">
+  <meta property="og:title" content="IsaacLauncher guide">
+  <meta property="og:description" content="How each IsaacLauncher feature works, with its limitations.">
+  <meta property="og:url" content="https://haltiru.hu/isaaclauncher/guide.html">
+  <meta property="og:image" content="https://haltiru.hu/isaaclauncher/assets/img/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/img/favicon.png" alt="" width="30" height="30">IsaacLauncher</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="menu" id="menu" aria-label="Main">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#daily">Daily Runs</a>
+        <a href="index.html#screenshots">Screenshots</a>
+        <a href="index.html#install">Install</a>
+        <a href="guide.html" aria-current="page">Guide</a>
+        <a href="changelog.html">Changelog</a>
+        <a class="gh" href="https://github.com/Haltiru/IsaacLauncher">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap page-head">
+      <h1>Guide</h1>
+      <p class="intro" style="margin:0">How each feature works in version 0.12.3, including what it cannot do. To install, see <a href="index.html#install">the install steps</a>.</p>
+    </div>
+    <div class="wrap doc">
+      <nav class="toc" aria-label="On this page">
+        <ul>
+          <li><a href="#launching">Launching</a></li>
+          <li><a href="#mods">Mod Manager</a></li>
+          <li><a href="#profiles">Profiles</a></li>
+          <li><a href="#daily">Daily Runs and Smart Start</a></li>
+          <li><a href="#reminder">Streak Reminder</a></li>
+          <li><a href="#backups">Save backups</a></li>
+          <li><a href="#portable">Portable and Ghost Mode</a></li>
+          <li><a href="#updates">Updates</a></li>
+          <li><a href="#convenience">Window and settings</a></li>
+          <li><a href="#help">Reporting a problem</a></li>
+        </ul>
+      </nav>
+      <article>
+        <section id="launching">
+          <h2>Launching</h2>
+<p>The Play button starts the game the way your switches say. While Isaac is running it becomes Stop, which force-closes the game.</p>
+<h3>Launch modes</h3>
+<ul>
+  <li><strong>Steam</strong> (default): starts Isaac through Steam, and tries to start Steam first if it is not ready.</li>
+  <li><strong>Custom</strong>: runs <code>isaac-ng.exe</code> from a game folder you choose.</li>
+  <li><strong>Portable</strong>: runs an existing portable install. See <a href="#portable">Portable and Ghost Mode</a>.</li>
+</ul>
+<h3>Options</h3>
+<ul>
+  <li><strong>Start with mods</strong> turns mods on or off for the launch.</li>
+  <li><strong>Start with REPENTOGON</strong> works in Steam mode and needs <code>REPENTOGONLauncher.exe</code>.</li>
+  <li><strong>Borderless fullscreen</strong> fills your primary screen.</li>
+  <li><strong>Instant launch</strong> starts the game when the launcher opens, unless Isaac is already running.</li>
+</ul>
+<p>The launcher shows the game status, the current session time and your total playtime through the launcher.</p>
+        </section>
+        <section id="mods">
+          <h2>Mod Manager</h2>
+<p>The Mod Manager lists your installed mods as enabled and disabled.</p>
+<ul>
+  <li>Search by mod name or description.</li>
+  <li>Switch a single mod, or enable or disable every mod that matches the search.</li>
+  <li>Read the formatted description, see the thumbnail (downloaded from Steam when needed) and open the Workshop page.</li>
+</ul>
+<p>A disabled mod is marked the same way the game marks it, with a <code>disable.it</code> file in the mod's folder.</p>
+        </section>
+        <section id="profiles">
+          <h2>Profiles</h2>
+<p>A profile saves your mod list, which mods are on, and the Mods, Smart Start and REPENTOGON switches. It does not save the game path, launch mode or borderless fullscreen.</p>
+<ul>
+  <li>Create, select and delete profiles from the dropdown. Deleting asks first.</li>
+  <li><strong>Applying a profile switches off mods that are not part of it.</strong></li>
+  <li>Export a profile as a JSON file and import it on another PC. A duplicate name gets a number added, and you are told how many mods are missing.</li>
+  <li>The last selected profile is remembered.</li>
+</ul>
+        </section>
+        <section id="daily">
+          <h2>Daily Runs and Smart Start</h2>
+<p>The launcher counts Daily Runs toward the Dedication achievement (31 runs) by comparing your save files before and after a session. It reads all three save slots and never writes to them.</p>
+<ul>
+  <li>The first time you enable Smart Start, the count is read from your existing save. If several slots have progress, you choose which one to follow.</li>
+  <li>A new Daily Run counts from 10:00 UTC each day.</li>
+  <li>While today's run is still open, Smart Start launches with mods and REPENTOGON off. After the run is detected, your usual setup returns.</li>
+  <li>Runs started from the Streak Reminder are counted too.</li>
+</ul>
+<p>With Smart Start off, the launcher shows a simpler day streak: days in a row on which you launched the game from it.</p>
+<h3>Limitations</h3>
+<ul>
+  <li>Keep IsaacLauncher open until the game exits. It can sit in the tray. If you close it first, the run is not recorded.</li>
+  <li>Only sessions started through IsaacLauncher are checked.</li>
+  <li>Detection follows the save counter. It does not verify the result of the run.</li>
+  <li>Enabling Smart Start for the first time cannot tell whether you already did today's run.</li>
+</ul>
+        </section>
+        <section id="reminder">
+          <h2>Streak Reminder</h2>
+<p>The reminder is optional. It creates a Windows scheduled task for 20:00 local time. Creating it may need administrator rights.</p>
+<p>At that time a small window appears only if the reminder is on, you have not launched the game from the launcher that day and Isaac is not running. You can start the game from the window or close it.</p>
+<p>If you move the launcher to another folder, turn the reminder off and on again so the task points to the new place.</p>
+        </section>
+        <section id="backups">
+          <h2>Save backups</h2>
+<p>Use <strong>Make backup</strong> on the Tools tab, or turn on <strong>Backup before play</strong>.</p>
+<h3>What gets copied</h3>
+<ul>
+  <li><strong>Steam and Custom modes:</strong> for each of the three slots, the newest dated copy that the game itself keeps in <code>My Games\Binding of Isaac Repentance+\save_backups</code>, plus the slot's game state file. The backup is only as recent as that copy.</li>
+  <li><strong>Portable mode:</strong> the save files of the portable install and their game state files.</li>
+</ul>
+<h3>Where it goes</h3>
+<p>Backups are stored in the <code>Backups</code> folder next to the launcher. Each automatic backup gets its own timestamped folder. A manual backup replaces files that have the same name. If an automatic backup fails, the launch is cancelled.</p>
+        </section>
+        <section id="portable">
+          <h2>Portable and Ghost Mode</h2>
+<p>Portable mode launches an existing portable install in a <code>portable-saac</code> folder next to the launcher. Public releases cannot create a portable copy, and no copy of the game is provided.</p>
+<div class="warning">
+  <h3 style="margin-top:0">Ghost Mode deletes files</h3>
+  <p>After the game closes, Ghost Mode deletes the whole <code>My Games\Binding of Isaac Repentance+</code> folder if it did not exist before the session, including saves, backups, logs and <code>options.ini</code>. The <code>My Games</code> folder is removed only if it is then empty. It works only with a portable install that has the <code>portable-saac\.isaaclauncher-marker</code> file. Back up anything you want to keep.</p>
+</div>
+        </section>
+        <section id="updates">
+          <h2>Updates</h2>
+<p>The launcher checks GitHub for new releases, and you can check by hand on the About tab. You can update now, be asked later, or skip that version. The update installs itself, restarts the launcher and rolls back if installation fails.</p>
+<ul>
+  <li><strong>Stable</strong> is the default.</li>
+  <li><strong>Beta</strong> is opt-in with "Receive Beta Updates" on the About tab. Betas may contain bugs or unfinished features.</li>
+  <li>Going back to Stable does not downgrade an installed beta.</li>
+</ul>
+        </section>
+        <section id="convenience">
+          <h2>Window and settings</h2>
+<ul>
+  <li>Close to the system tray, or start there.</li>
+  <li>Settings and the window position are remembered.</li>
+  <li>A damaged settings file is backed up instead of being silently lost.</li>
+  <li>Opening the launcher a second time brings the running window forward.</li>
+</ul>
+        </section>
+        <section id="help">
+          <h2>Reporting a problem</h2>
+<p><a href="https://github.com/Haltiru/IsaacLauncher/issues/new/choose">Open an issue on GitHub</a> with the launcher version, the steps that lead to the problem, any error message and a screenshot. Building from source is described in the <a href="https://github.com/Haltiru/IsaacLauncher#build-from-source">README</a>.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>IsaacLauncher, an unofficial fan project by Haltiru. Not affiliated with Edmund McMillen or the REPENTOGON Team.</span>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="https://github.com/Haltiru/IsaacLauncher/releases">All releases</a>
+        <a href="https://github.com/Haltiru/IsaacLauncher/issues">Issues</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
