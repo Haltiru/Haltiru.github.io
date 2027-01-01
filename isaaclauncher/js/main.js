@@ -385,15 +385,32 @@
   var log = $("#v0-12-3") && $("#v0-12-3").parentNode;
   var news = $("[data-news]");
   if ((log || news) && window.fetch) {
-    fetch(REPO_API + "/releases?per_page=20", { headers: { Accept: "application/vnd.github+json" } })
+    fetch(REPO_API + "/releases?per_page=100", { headers: { Accept: "application/vnd.github+json" } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (releases) {
         var published = releases.filter(function (r) { return !r.draft && r.published_at; })
           .sort(function (a, b) { return a.published_at < b.published_at ? 1 : -1; });
+        showDownloads(published);
         if (log) addToLog(published);
         if (news) addToNews(published.filter(function (r) { return !r.prerelease; }));
       })
       .catch(function () { /* the written entries stay */ });
+  }
+
+  /* Every download of the launcher, ZIP and installer, across all releases.
+     GitHub counts files fetched, not people. */
+  function showDownloads(releases) {
+    var box = $("[data-downloads]");
+    if (!box) return;
+    var total = 0;
+    releases.forEach(function (r) {
+      (r.assets || []).forEach(function (a) {
+        if (/^IsaacLauncher(_Setup\.exe|\.zip)$/i.test(a.name)) total += a.download_count || 0;
+      });
+    });
+    if (!total) return;
+    $("[data-count]", box).textContent = total.toLocaleString("en-GB");
+    box.hidden = false;
   }
 
   function el(tag, text, cls) {
