@@ -10,6 +10,7 @@ The license does not cover third-party material, which belongs to its respective
 
 - the Upheaval font (Brian Kent, Ænigma Fonts)
 - the Atkinson Hyperlegible font (Braille Institute, [SIL Open Font License](https://openfontlicense.org/))
+- the Gochi Hand font (Juan Pablo del Peral, [SIL Open Font License](https://openfontlicense.org/))
 - artwork taken from or modeled on The Binding of Isaac
 - mod artwork shown in screenshots
 - the names and trademarks of the game
