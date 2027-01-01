@@ -397,15 +397,15 @@
       .catch(function () { /* the written entries stay */ });
   }
 
-  /* Every download of the launcher, ZIP and installer, across all releases.
-     GitHub counts files fetched, not people. */
+  /* Installer downloads across all releases. The built-in updater only
+     fetches the ZIP, so updates are not counted. Files, not people. */
   function showDownloads(releases) {
     var box = $("[data-downloads]");
     if (!box) return;
     var total = 0;
     releases.forEach(function (r) {
       (r.assets || []).forEach(function (a) {
-        if (/^IsaacLauncher(_Setup\.exe|\.zip)$/i.test(a.name)) total += a.download_count || 0;
+        if (/^IsaacLauncher_Setup\.exe$/i.test(a.name)) total += a.download_count || 0;
       });
     });
     if (!total) return;
