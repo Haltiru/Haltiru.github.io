@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isaac Daily Run countdown</title>
+  <meta name="description" content="Time left until the next Daily Run in The Binding of Isaac: Repentance+, shown with your local reset time.">
+  <meta name="theme-color" content="#241a1e">
+  <link rel="canonical" href="https://haltiru.hu/daily/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Isaac Daily Run countdown">
+  <meta property="og:description" content="When is the next Daily Run?">
+  <meta property="og:url" content="https://haltiru.hu/daily/">
+  <meta property="og:image" content="https://haltiru.hu/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../isaaclauncher/css/style.css">
+  <style>
+    body { min-height: 100vh; display: flex; flex-direction: column; text-align: center; border-top: 8px solid var(--brick); border-bottom: 8px solid var(--brick); }
+    main { flex: 1; display: grid; align-content: center; justify-items: center; padding: 44px 18px 30px; }
+    h1.banner { font-size: clamp(2rem, 7vw, 3.4rem); margin-bottom: 34px; }
+    .clock { width: min(620px, 100%); padding: 22px 12px 18px; }
+    .clock h2 { font-size: clamp(1.15rem, 4vw, 1.6rem); margin: 0; }
+    .clock .digits { gap: clamp(12px, 5vw, 38px); margin: 18px 0 10px; }
+    .clock .digits span { font-size: clamp(3.4rem, 15vw, 7rem); }
+    .clock .digits small { font-size: .95rem; }
+    .clock p { font-size: 1.05rem; }
+    .follow { margin-top: 18px; }
+    .follow svg { display: block; width: 110px; margin: 0 0 -6px calc(50% - 150px); fill: none; stroke: #e6d9dc; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .follow p.scrawl { font-size: clamp(1.7rem, 6.5vw, 2.2rem); color: #f7eff0; }
+    .more { margin: 40px auto 0; max-width: 460px; color: var(--dust); }
+    footer.small { padding: 0 18px 18px; color: var(--dust); font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="banner">Isaac Daily Run</h1>
+
+    <section class="clock" aria-labelledby="next-title">
+      <h2 id="next-title">New run in</h2>
+      <div class="digits" role="timer" aria-live="off">
+        <span><span data-h>--</span><small>hours</small></span>
+        <span><span data-m>--</span><small>minutes</small></span>
+        <span><span data-s>--</span><small>seconds</small></span>
+      </div>
+      <p>Every day at <span data-local>10:00 UTC</span>.</p>
+    </section>
+
+    <div class="follow">
+      <svg viewBox="0 0 110 60" aria-hidden="true"><path d="M92 54 C 55 56, 24 40, 20 8"/><path d="M8 20 L20 6 L32 19"/></svg>
+      <p class="scrawl" data-scrawl>Mods off before you play!</p>
+    </div>
+
+    <p class="more">Tired of switching mods off and on again? <a href="../isaaclauncher/#daily">IsaacLauncher does it for you.</a></p>
+  </main>
+  <footer class="small">Fan-made page, not affiliated with Edmund McMillen or the developers or publishers of The Binding of Isaac. <a href="../">haltiru.hu</a></footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var RESET_HOUR_UTC = 10;
+      var title = document.title;
+      var get = function (s) { return document.querySelector(s); };
+      var h = get("[data-h]"), m = get("[data-m]"), s = get("[data-s]"), local = get("[data-local]"), scrawl = get("[data-scrawl]");
+      var usual = scrawl.textContent;
+      var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+      var tick = function () {
+        var now = new Date();
+        var reset = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), RESET_HOUR_UTC);
+        if (now.getTime() >= reset) reset += 86400000;
+        var left = Math.max(0, Math.floor((reset - now.getTime()) / 1000));
+        h.textContent = pad(Math.floor(left / 3600));
+        m.textContent = pad(Math.floor(left / 60) % 60);
+        s.textContent = pad(left % 60);
+        local.textContent = new Date(reset).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " your time (10:00 UTC)";
+        // during the first hour after a reset, say so
+        var text = left > 86400 - 3600 ? "A new run just started!" : usual;
+        if (scrawl.textContent !== text) scrawl.textContent = text;
+        document.title = h.textContent + ":" + m.textContent + ":" + s.textContent + " | " + title;
+      };
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
